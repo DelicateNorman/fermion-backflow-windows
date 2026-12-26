@@ -1,0 +1,12 @@
+no strict improvement certified
+1708864645429 < value times 10^12 <= 1708864645430
+no strict improvement certified
+1707222716660 < value times 10^12 <= 1707222716661
+run constant [2.4262380917450653529 +/- 4.93e-21] one-particle coefficient [0.27535420891468736051 +/- 1.04e-22]
+353-point circle check [1.708864645429471269717410656 +/- 3.38e-28]
+8 bad inputs rejected, strict equality excluded, complex tests matched
+[0.3640566637738767 +/- 1.31e-17] [0.3640566637738767 +/- 1.31e-17]
+-7 -3 [0.11620658243325 +/- 2.01e-15] [0.11620658243325 +/- 2.01e-15]
+-1 1 [0.87297292926671 +/- 3.18e-15] [0.87297292926671 +/- 3.18e-15]
+2 5 [0.15832811586808 +/- 2.18e-16] [0.15832811586808 +/- 2.18e-16]
+pair current on three windows [1.14750762756804496 +/- 1.42e-18]

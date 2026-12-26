@@ -1,0 +1,489 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Two fermions and many backflow windows},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}QUANTUM BACKFLOW \quad / \quad FERMIONS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\thispagestyle{plain}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Pp}{P_+}
+\newcommand{\bh}{\mathcal H}
+\newcommand{\BA}{\mathcal A}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\op}{\operatorname}
+\newcommand{\inc}{\mathcal I}
+\newcommand{\ord}{\mathcal O}
+{\sffamily\color{green}FREE QUANTUM TRANSPORT \quad / \quad QUESTION AND PARTIAL RESULTS}
+\bigskip
+
+{\huge\bfseries\color{ink}Two fermions and many backflow windows\par}
+\medskip
+Xinglang Zhang (Independent Researcher) \quad and \quad Zhiqing Cui (HKUST)
+
+{\small Equal proposer contributions (50\% each) \quad / \quad 26 December 2026}
+
+\subt{The question}
+Take one particle, or two identical noninteracting spin-polarized fermions, free on the line. Use units $\hbar=2m=1$. The Hamiltonian in momentum space is $\sum_{j=1}^n p_j^2$. Take any normalized $L^2$ state supported on $p_j>0$ for every $j$, antisymmetric for $n=2$. Let
+\[
+ L_n(t)=\mathbb E_t\sum_{j=1}^n\ind_{\{x_j<0\}},\qquad
+ C_n(M)=\sup_{\psi,\,t_1<\cdots<t_{2M}}
+            \sum_{k=1}^M\left[L_n(t_{2k})-L_n(t_{2k-1})\right].
+\]
+All times are real. The same windows and the same unperturbed evolution are used for the whole state. The observable is the expected number of particles on the left. No measurement is made that changes the state.
+
+\textbf{Prove or disprove}
+\[
+              \limsup_{M\to\infty}\frac{C_2(M)}{C_1(M)}
+                                  \le \frac{1709}{1000}.
+\]
+The threshold is motivated by a variational calculation below. It is close to a certified lower bound. There is no assumption of equally spaced endpoints.
+
+\subt{Results offered for review}
+We obtain the one-particle leading coefficient $\kappa=0.27535420891468\ldots$ multiplying $M^{1/4}$, and show that the ratio has a limit $\Lambda$. We reduce it to a two-mode problem on the circle and obtain
+\[
+       1.708864645429 < \Lambda \le \sqrt{2\sqrt3}=1.8612\ldots .
+\]
+We give an exact rational test for counterexamples. In an appendix we refine the one-particle asymptotic to $C_1(M)=\kappa M^{1/4}-1/2+o(1)$. The appendix is not needed for the proposed question or the rational test.
+
+\page{1 \quad Background and strategy}
+Repeated backflow counts increases in the probability on the left even though every momentum points to the right. Fewster and Kirk-Karakaya \cite{f} introduced the many-interval constants for a single particle. They established growth at least of order $M^{1/4}$ and a general linear upper bound. See also \cite{k}. Barbier and Goussev \cite{bg} studied the integrated number current for two identical particles on a ring over one interval. A different many-body observable in \cite{b} is the probability of finding at least one particle on the left. Gladden \cite{g} treats the additive count on the line for a single interval, including its dependence on particle number and preparation cost. Here the particles share many windows, with no preparation budget.
+
+The growth in \cite{f} involves widely separated energy scales. In our reduction the low-energy part is represented by a function of time. Multiplying it by a rapidly alternating sign produces a high-energy part. This construction and a matching upper bound lead to an optimization over the density of observation times. The two fermions must share this density while occupying orthogonal modes.
+
+\begin{center}
+\includegraphics[width=.98\textwidth]{windows.png}
+\end{center}
+
+The figure uses quantiles of a density on a circle, rotated to show the two peaks together. The proof below first realizes piecewise constant densities on bounded portions of the line, then uses approximation. The illustration is not used for the bounds.
+
+Sections 2--9 prove the leading asymptotics and the variational reduction. Sections 10--12 concern the numerical threshold. The appendix addresses an additional question about the scalar remainder.
+
+\page{2 \quad Energy representation}
+Use the unitary synthesis convention $(2\pi)^{-1/2}\int\ee^{it\xi}f(\xi)\dd\xi$ and identify positive-frequency time functions with their Fourier data on $\R_+$. Let $\Pp$ be the orthogonal projection onto these frequencies and $D$ the multiplier $|\xi|$. Write $s=1/4$. Use reflected time $t$ (physical time $-t$) so positive energies give positive frequencies. For one particle put
+\[
+ f(\xi)=\frac{\widehat\psi(\sqrt{\xi})}{\sqrt{2\sqrt\xi}},\qquad
+ g(t)=\frac{1}{\sqrt{2\pi}}\int_0^\infty
+               \ee^{it\xi}\xi^{-s}f(\xi)\dd\xi .
+\]
+This is a unitary change from positive momenta to positive energies for $f$. We write $g=D^{-s}f$ with Fourier identification understood.
+
+For smooth momentum data supported in a compact subinterval of $(0,\infty)$, $\psi(0,-t)=g(t)/\sqrt2$ and $\partial_x\psi(0,-t)=i D^{2s}g(t)/\sqrt2$. The rightward current is $2\Im(\bar\psi\partial_x\psi)=\Re(\bar g D^{2s}g)$. By conservation, summed increases on the left equal the negative integral of this current over the reflected windows $E$. These still range over all unions of $M$ bounded intervals with strictly separated ends. Thus with $\sigma=2\ind_E-1$ put
+\[
+        T=\Pp D^s \sigma D^{-s}\Pp,\qquad
+        B_E=-\tfrac12 I-\tfrac14(T+T^*)
+\]
+on positive frequencies. Then the desired increase is $\langle f,B_E f\rangle$. Boundedness below will justify extension by density, since the original finite sum of probability differences is itself bounded.
+
+For two fermions the observable is $B_E\otimes I+I\otimes B_E$ on the antisymmetric space. Its supremum is the sum of the two upper variational levels of $B_E$, counting multiplicity, including essential spectrum. Indeed the one-body density has trace two and lies between zero and the identity, by Pauli exclusion (occupation of any orbital is a projection on the two-fermion space). The variational principle bounds its trace pairing by the two levels. Equivalently expand in its natural orbitals and use the two largest expectations with weights at most one. Conversely the Slater determinant of two orthonormal orbitals gives their sum of expectations. We may use approximations to the supremum throughout.
+
+\page{3 \quad A sharp analytic embedding}
+Use $\|g\|_s=\|D^s g\|_2$, with homogeneous spaces defined by completion of smooth compactly supported functions. For $0<s<1/2$ we use the standard one-dimensional homogeneous Sobolev embedding into $L^{2/(1-2s)}$ and the fractional energy identity
+\begin{equation}\label{frac}
+ \|g\|_s^2=d_s\int_{\R^2}
+       \frac{|g(t)-g(u)|^2}{|t-u|^{1+2s}}\dd t\dd u,
+ \quad d_s^{-1}=\int_\R\frac{|1-\ee^{iv}|^2}{|v|^{1+2s}}\dd v .
+\end{equation}
+The identity follows by Plancherel on differences. Smooth functions with frequency support separated from zero are dense in the Fourier norm, by truncation and smooth approximation. Their inverse transforms can be cut off in space using convergence in $H^1$.
+
+For $s=1/4$ and positive frequencies the sharp embedding follows immediately by applying Cauchy--Schwarz to the convolution for $g^2$. For $\xi>0$,
+\[
+  |\widehat{g^2}(\xi)|^2\le
+    \frac1{2\pi}\int_0^\xi\frac{\dd y}{\sqrt{y(\xi-y)}}
+             \int_0^\xi|f(y)f(\xi-y)|^2\dd y.
+\]
+The first integral is $\pi$. Integration in $\xi$ gives
+\begin{equation}\label{analytic}
+              \|g\|_4^4\le\tfrac12\|f\|_2^4 .
+\end{equation}
+Here and below $\|\cdot\|_p$ for $p\ge1$ denotes the usual Lebesgue norm. The convolution extends to the full space by the same bilinear estimate. Equality occurs for $f(\xi)$ proportional to $\xi^{-1/4}\ee^{-\xi}$.
+
+\subt{Constants}
+Write
+\[
+ c=\frac{8}{\pi^{3/2}}\sum_{k\ge1,\ k\ {\rm odd}} k^{-3/2},\qquad
+ A_M=\sqrt{c/2}\,M^{1/4},\qquad
+ \kappa=\tfrac14\sqrt{c/2}.
+\]
+The sum equals $(1-2^{-3/2})\zeta(3/2)$. The factor $1/4$ comes from the use of a sign instead of an indicator and taking a real part in Section 2. The factor $1/2$ inside the square root accounts for projecting the rapid oscillations to positive frequencies.
+
+\page{4 \quad Fractional energy on each interval}
+Here $s$ can be any fixed exponent in $(0,1/2)$. Split the line at the $2M$ sign changes. The norm squared of $\sigma g$ is at most the sum over runs of the fractional Dirichlet energies of $g$ on them. By fractional Dirichlet energy we mean the form of $(-\partial_t^2)_{\rm Dir}^s$, the spectral power on each run. To see the bound for $L^2$ inputs, impose zeros at the cuts in the form domain of the ordinary Laplacian. This decreases its positive resolvent in form order, by the variational formula for the resolvent. Integrate the order using
+\[
+   x^s=\frac{\sin(\pi s)}{\pi}\int_0^\infty
+                      t^{s-1}(1-t/(t+x))\dd t .
+\]
+The cut energies see only constant signs. We will extend the resulting estimate by density.
+
+On a finite run $I$ of length $\ell$, the constant $m$ has this energy
+\[
+      c_s\ell^{1-2s}|m|^2,\qquad
+      c_s=8\pi^{2s-2}\sum_{k\ge1,\ k\ {\rm odd}} k^{2s-2},
+\]
+by the normalized sine basis. In particular $c_{1/4}=c$. For the remainder after subtracting the mean $m_I$, this energy is bounded by a constant (depending only on $s$) times the double integral in \eqref{frac} restricted to $I\times I$. The same bound holds on either infinite run with no mean subtraction.
+
+Here are details for the remainder bound. Odd reflection at the ends with period $2\ell$ gives the sine norm by Fourier series. Apply \eqref{frac} in periodic form, integrating the first variable on one period and the second on the line, and divide by two. The interactions within each original or reflected cell give the restricted integral. In the rest bound the squared difference by twice the sum of the squared moduli and use symmetry under interchanging the variables modulo a period. Integration outside a cell costs at most a constant times the integral of $|g-m_I|^2$ weighted by distance to the nearer end to power $-2s$. For a half-line use a single odd reflection, giving the analogous weight at zero.
+
+\page{5 \quad Endpoint control and the multiplier bound}
+For the weighted estimate on $(0,L)$ with $L$ possibly infinite, average
+\[
+       |h(x)|^2\le2|h(x)-h(rx)|^2+2|h(rx)|^2
+\]
+over $K\le r\le2K$ with $K>1$ large. Integrate against $x^{-2s}$ for $x<L/(2K)$. The difference term is bounded by the restricted energy times a constant, by the change $y=rx$ and $|y-x|\le2Kx$. The other term costs at most $2K^{2s-1}$ times the entire weighted integral and can be absorbed. Start with smooth inputs. For finite $L$ the rest costs $O_s(L^{-2s}\|h\|_2^2)$, bounded by the restricted energy for mean-zero $h$ by averaging differences. Treat the other endpoint by reflection. This proves the estimates of Section 4.
+
+Taking the triangle inequality in the direct sum gives
+\begin{equation}\label{runs}
+   \|\sigma g\|_s
+      \le \left(c_s\sum_{I\ {\rm finite}}\ell_I^{1-2s}|m_I|^2\right)^{1/2}
+        +C_s\|g\|_s .
+\end{equation}
+More precisely the second term can be taken as $C_s$ times the square root of the sum of the restricted double integrals, including the two half-lines. With $p_s=2/(1-2s)$, Jensen and H\"older give
+\[
+  \|\sigma g\|_s\le C_s'\left(M^s\|g\|_{p_s}+\|g\|_s\right).
+\]
+Thus the estimates extend by density, and the product in the completion agrees with pointwise multiplication by the embedding.
+
+\subt{Powers of the projected operator}
+The projection $\Pp$ is contractive in the Fourier norm and bounded on $L^p$, $1<p<\infty$, by the Riesz projection theorem. Applying the last display successively, with $s=1/4$, yields
+\begin{equation}\label{powers}
+        \|T^j\|\le C_j M^{1/4},\qquad j=1,2,3 .
+\end{equation}
+Indeed the successive functions $(\Pp\sigma)^j g$ have $L^4$ norms bounded independently of $M$ for unit input, and applying $D^s$ to them gives $T^j f$. In particular the norm bound applies to all finite schedules, however uneven the spacings.
+
+\page{6 \quad The positive-frequency share}
+Let $J(h)=2\|\Pp h\|_s^2-\|h\|_s^2$, with $s=1/4$. For $\|g\|_s\le1$,
+\begin{equation}\label{odd}
+      |J(\sigma g)-J(g)|\le C(\|\sigma g\|_s+\|g\|_s)\,\|g\|_s .
+\end{equation}
+Indeed $J$ has Fourier symbol $\operatorname{sgn}(\xi)|\xi|^{2s}$. Up to a real factor its difference is the integral of
+\[
+ \frac{(\sigma(t)\sigma(u)-1)\operatorname{sgn}(u-t)
+              \Im(\overline{g(t)}g(u))}{|t-u|^{1+2s}} .
+\]
+To obtain the formula, first truncate the displacement away from zero and infinity, then use Plancherel and scale. The odd kernel gives a nonzero multiple from $\int_0^\infty \sin(v)v^{-1-2s}\dd v$ (pair adjacent half-periods). The truncated multipliers are dominated by $C|\xi|^{2s}$. For smooth compactly supported $g$ the difference formula is absolutely integrable by Cauchy--Schwarz, using
+\[
+ |\Im(\overline{g(t)}g(u))|\le |g(t)||g(u)-g(t)|,\qquad
+ |(\sigma(t)-\sigma(u))g(t)|
+ \le|\sigma(t)g(t)-\sigma(u)g(u)|+|g(u)-g(t)|.
+\]
+This proves \eqref{odd} and extension by density. In particular
+\[
+               \|Tf\|=\|\Pp\sigma g\|_s
+                          \le 2^{-1/2}\|\sigma g\|_s+O(1)
+\]
+uniformly for unit inputs, by completing a square.
+
+Define $W_M(t)=1/\sqrt{2M\ell_I}$ on finite runs and zero elsewhere. Then $\|W_M\|_2\le1$. Jensen in \eqref{runs} gives
+\begin{equation}\label{weight}
+ \|Tf\|\le A_M\left(\sqrt2\int_\R W_M |g|^2\right)^{1/2}+O(1)
+\end{equation}
+for unit $f$. In particular $\|T\|\le A_M+O(1)$ by \eqref{analytic}. The same $W_M$ works simultaneously for all input vectors. This is crucial for fermions.
+
+\page{7 \quad A compact operator on the circle}
+Let $\bh$ be the analytic space with
+\[
+    F(z)=\sum_{n\ge0} b_n z^n,\quad
+    \|F\|_{\bh}^2=\sum_n\frac{|b_n|^2}{a_n},\quad
+    a_n=4^{-n}\binom{2n}n .
+\]
+Circle integrals use probability measure $\dd\theta/(2\pi)$. The transformation
+\[
+ z(t)=\frac{1+it}{1-it},\qquad
+ g(t)=(2\pi)^{-1/4}(1-it)^{-1/2} F(z(t))
+\]
+is unitary from $\bh$ to the positive-frequency $\dot H^{1/4}$ space. Indeed in the upper half-plane the latter has reproducing kernel
+\[
+ \frac1{2\pi}\int_0^\infty\ee^{i(t-\bar u)\xi}\xi^{-1/2}\dd\xi
+      =\frac{[-i(t-\bar u)]^{-1/2}}{2\sqrt\pi}.
+\]
+It is exactly the transform of the kernel $(1-z\bar w)^{-1/2}$ with the indicated factors, by substitution. Equality on kernel spans gives the isometry onto since they are dense (analytic evaluation separates points of both spaces by Fourier uniqueness). Boundary values follow first for polynomials, by the distributional boundary trace from the interior, then by completion and \eqref{analytic}. In particular $\|F\|_4\le \|F\|_{\bh}$.
+
+For $W\ge0$ in $L^2(\R)$ let $w(z(t))=\sqrt{\pi(1+t^2)}W(t)$. Then the $L^2$ norms agree and
+\[
+ \sqrt2\int_\R W|g|^2=\int w |F|^2\frac{\dd\theta}{2\pi}
+         =\langle F,\BA_w F\rangle_{\bh}.
+\]
+The positive operator $\BA_w$ has norm at most $\|w\|_2$. It is compact by approximation with bounded weights, since $\bh$ embeds compactly into $L^2$ on the circle by $a_n\to0$. Its ordered eigenvalues are denoted $\lambda_j(w)$, starting at $j=1$.
+
+Define
+\[
+      \Lambda_n=\sup_{w\ge0,\ \|w\|_2=1}
+              \sum_{j=1}^n\sqrt{\lambda_j(w)},\qquad n=1,2 .
+\]
+Then $\Lambda_1=1$ by taking $w=1$. We claim $C_n(M)/(\kappa M^{1/4})\to\Lambda_n$.
+
+\page{8 \quad Upper variational levels}
+For any bounded operator $U$ on a Hilbert space,
+\begin{equation}\label{nil}
+ \|U+U^*\|^2\le\|U\|^2+3\|U^2\|.
+\end{equation}
+In fact $U^*U+UU^*$ has the same norm as the block matrix with diagonals $UU^*,U^*U$ and off-diagonals $U^2,(U^*)^2$, by comparing the two products of the column $(U,U^*)^t$ and its adjoint. Bound the block diagonal and off-diagonal separately, then expand $(U+U^*)^2$.
+
+Let $w$ correspond to $W_M$ of Section 6. For $j=1,2$ the $j$-th singular variational level $s_j$ of $T$ satisfies
+\[
+        s_j\le A_M\sqrt{\lambda_j(w)}+O(1)
+\]
+by \eqref{weight} on the orthogonal complement of the first $j-1$ eigenvectors. Here the levels are min-max values of $|T|$ from above. They need not be discrete singular values. Normalizing $w$ to unit norm only increases the bound.
+
+The $j$-th upper variational level of $-(T+T^*)$ is at most
+\[
+             \sqrt{s_j^2+3\|T^2\|}\le A_M\sqrt{\lambda_j(w)}+o(A_M).
+\]
+For $j=1$ use \eqref{nil}. For $j=2$, if $s_2=s_1$ this suffices as well. Otherwise the top singular value is a simple isolated eigenvalue of $|T|$ by the spectral theorem. With right and left singular projections $P,Q$ onto the corresponding lines, set $U=T(I-P)=(I-Q)T$. Then $\|U\|=s_2$ and $U^2=(I-Q)T^2(I-P)$. The quadratic forms of $U+U^*$ and $T+T^*$ agree on $\ker P$. Apply \eqref{nil} there by bounding the full norm of $U+U^*$. The remainder is uniform by \eqref{powers}.
+
+Together with Section 2 this gives
+\[
+     \limsup_{M\to\infty} C_n(M)/(\kappa M^{1/4})\le\Lambda_n.
+\]
+In particular, no more general entangled input of two fermions can exceed this ceiling by using additional orbitals.
+
+\page{9 \quad Realizing the weights}
+First take $W$ nonnegative, of unit $L^2$ norm and constant on finitely many bounded blocks, zero elsewhere. Subdivide each block $I$ with $W>0$ into $m_I$ equal periods with $\sum m_I=M$ and $m_I/M\to\int_I W^2$. In each period take the middle half as a window. The exterior sign is negative. Then
+\begin{equation}\label{local}
+       \|Tf\|^2/A_M^2\longrightarrow\sqrt2\int_\R W |g|^2
+\end{equation}
+for each fixed $f$. For the upper bound the weights of Section 6 converge to $W$ in $L^2$, by ignoring the bounded number of exceptional runs, each of squared mass $1/(2M)$.
+
+For the lower bound on the full sign energy in \eqref{frac} restrict to interior portions of the blocks. First take a smooth compactly supported $g$. In the difference of the modulated functions keep $(\sigma(t)-\sigma(u))g(t)$, with an error bounded in the integral's square-root norm by $\|g\|_s$. Use $u=t+\ell v$ where $\ell=|I|/(2m_I)$ and restrict $|v|\le R$. For fixed $v$ the squared sign difference averages against $|g(t)|^2$ to its mean over a period times the integral of the weight. Dominated convergence in $v$ follows since the integrated difference is $O(\min(1,|v|))$ from the total length near sign changes. On sending $R\to\infty$ the limiting energy per unit length divided by $\ell^{-1/2}$ is $c$: the period-two sign has squared Fourier coefficients $4/(\pi^2 k^2)$ at odd integers $k$ and frequencies $\pi k$. Use periodic \eqref{frac}. Let the interior portions increase to the blocks. This yields a full squared norm of at least $c\sqrt{2M}\int W|g|^2+o(\sqrt M)$. Density using Section 5 and the imbalance estimate \eqref{odd} prove \eqref{local}.
+
+Choose the first $n$ orthonormal eigenvectors, written as $f_i$ in energy variables, and put $b_i=Tf_i/(A_M\sqrt{\lambda_i})$. We may take positive eigenvalues by using a nonzero block. By polarization the $b_i$ are asymptotically orthonormal and they converge weakly to zero: pair against smooth frequency data away from zero and use the bounded $L^4$ norm of $\sigma g_i$ before applying $D^s$. Also $\|Tb_i\|=O(1)$ by \eqref{powers}. Thus $(f_i-b_i)/\sqrt2$ are asymptotically orthonormal with expectations of $-(T+T^*)/A_M$ tending to $\sqrt{\lambda_i}$. Orthonormalization costs $o(1)$ in these scaled forms. Nonnegative step weights are dense and eigenvalues continuous in the $L^2$ weight norm. This proves the matching lower bound.
+
+\page{10 \quad A universal bound and finite witnesses}
+It follows that the ratio in the question tends to $\Lambda=\Lambda_2$. For $w=1$, the angularly uniform comparison gives $1+1/\sqrt2=1.70710678\ldots$ in the variational problem. Nonconstant weights do better.
+
+\subt{A tensor estimate}
+Multiplication maps $\bh\otimes\bh$ contractively to analytic $L^2$ on the circle. Indeed on each total degree $k$ the coefficient row in the orthonormal tensor basis has norm squared $\sum_{j=0}^k a_j a_{k-j}=1$, by the binomial series. The rows have disjoint supports. For orthonormal $F,G$, this gives $\|F^2\|_2,\|G^2\|_2\le1$ and $\|\sqrt2 FG\|_2\le1$ by using $(F\otimes G+G\otimes F)/\sqrt2$. Hence
+\[
+  \lambda_1+\lambda_2\le \big\||F|^2+|G|^2\big\|_2\le\sqrt3
+\]
+when $F,G$ are the first two eigenvectors. Thus $\Lambda\le\sqrt{2\sqrt3}$.
+
+\subt{Strict violations have finite certificates}
+For arbitrary independent polynomials $F,G$ and a nonzero polynomial $Q$, take $w=|Q|^2/\sqrt d$, $d=\|Q^2\|_2^2$. Let $H$ be the Gram matrix of $F,G$ in $\bh$ and $K$ that of $QF,QG$ in ordinary circle $L^2$. On their trial space the sum $R$ of square roots of the two eigenvalues satisfies
+\begin{equation}\label{check}
+ R^2=(S+2\sqrt D)/\sqrt d,\quad
+ S=\operatorname{tr}(H^{-1}K),\quad D=\det K/\det H .
+\end{equation}
+By min-max $R\le\Lambda$. The supremum over these data with Gaussian integer coefficients is exactly $\Lambda$. Approximate two eigenvectors in $\bh$ by polynomials. Approximate $\sqrt w$ in $L^4$ by trigonometric polynomials, shift by a monomial to make them analytic without changing the modulus, then approximate all coefficients by complex rationals. Normalization and compression are continuous at the original independent pair and nonzero weight. Clearing denominators leaves the score invariant.
+
+For rational $b\ge0$, let $z=b^4 d-S^2-4D$. Then $R>b$ iff $z<0$ or $z^2<16S^2D$, since $S,D>0$. This avoids any rounding at a threshold.
+
+\page{11 \quad Numerical checks and the gap}
+With the supplied \texttt{sample.json} the exact comparison gives
+\[
+                1.708864645429<R\le 1.708864645430 .
+\]
+This proves the stated lower bound. It leaves less than $0.000136$ to the proposed ceiling. The gap to the proved upper bound is considerably larger. The sample is one trial, with no rigorous global optimization claim.
+
+\subt{Two checks on the trial}
+The program \texttt{witness.py} constructs both Gram matrices by exact convolutions and \eqref{check} using the ordinary $L^2$ coefficient norm and weights $1/a_n$ in $\bh$. Program \texttt{cross.py} evaluates the three polynomials pointwise on 353 equally spaced roots of unity with 246-bit ball arithmetic. Discrete integration is exact for these trigonometric polynomials before rounding, since the nonconstant Fourier differences in the products have magnitude at most 320. The second method uses the weight recurrence $a_{n+1}/a_n=(2n+1)/(2n+2)$, orthonormalization and the explicit two eigenvalues. It gives $R=1.7088646454294712\ldots$.
+
+The optional numerical search alternated a pair of eigenvectors and a weight proportional to $\sum_i |F_i|^2/\sqrt{\lambda_i}$. The displayed pair can be taken in even and odd powers for this construction. The general question imposes no such constraint. The checker accepts complex data of any finite degrees.
+
+\subt{An independent sign and scale check}
+For $\widehat\psi(p)=(8/\pi)^{1/4}\exp(-p^2)$ on $p>0$, take $[-1,1]$ as a single window. The integral of the rightward current, with $y=1+t^2$, is
+\[
+ \frac1{\pi\sqrt2}\int_{-1}^1\sqrt{\frac{1+\sqrt y}{2y^2}}\,\dd t
+ =\frac{\sqrt2}{\pi}\int_0^{\pi/2}
+    \frac{\cos\phi+\sin\phi}{r\sqrt{2(r+1)}}\,\dd\phi,\quad
+          r=\sqrt{1+\cos^2(2\phi)} .
+\]
+The first integral follows by Gaussian evaluation of the field and its derivative at zero. For the second integrate over time first, then use polar coordinates in the two positive momenta and integrate out the radius. Both give $0.3640566637738767\ldots$ in the program \texttt{controls.py}. This state has negative increase on the left. It is a normalization test.
+
+\page{12 \quad Why uniform angles lose for a pair}
+For a smooth strictly positive circle weight $w$ as in Section 7, set $y(t)=\int_{-\infty}^t W^2$. Place $M$ equal periods on $0<y<1$, taking the middle half of each. This gives the value $\sqrt{\lambda_1(w)}+\sqrt{\lambda_2(w)}$ as the limiting two-fermion score in units of $\kappa M^{1/4}$ at this fixed choice of schedules.
+
+Indeed $W_M\to W$ uniformly on compact time intervals by the mean value theorem for each finite run of $y$-length $1/(2M)$, up to null boundaries. This implies strong $L^2$ convergence using the unit limiting norms and compactly supported tests. Thus Section 8 gives the upper bound. For the lower bound extend Section 9 as follows. On compact time intervals make the substitution $u=t+\ell(t)v$ in \eqref{frac}, now with $\ell(t)=1/(2M W(t)^2)$. After division by $\sqrt{2M}$ the weight factor is $W(t)$. At fixed $v$ the phase $2M y(u)$ differs from $2M y(t)+v$ by $O_v(1/M)$. This changes the sign only on a set of vanishing length, since the phase sweeps through $O(M)$ cuts at speed comparable to $M$. The shifted difference averages by ordinary period averaging in $y$. For $|v|\le1$ the integrated squared difference is $O(|v|)$ from the lengths of cut neighborhoods, uniformly in large $M$. This justifies the same lower limit on expanding compacts and displacement ranges. Now use the last paragraph of Section 9.
+
+\subt{A strict analytic improvement}
+Take $w=(1+2\epsilon\cos(2\theta))/\sqrt{1+2\epsilon^2}$ for small real $\epsilon$. In the orthonormal basis $e_j=\sqrt{a_j}z^j$ the matrix before division by the normalizing factor has diagonal $a_j$ and off-diagonals $\epsilon\sqrt{a_j a_{j+2}}$ at distance two only. Use the trial modes
+\[
+   e_j+\epsilon\,\frac{\sqrt{a_j a_{j+2}}}{a_j-a_{j+2}} e_{j+2},
+                        \qquad j=0,1 .
+\]
+Parity makes both Gram matrices diagonal. After normalization the two compressed eigenvalues are $a_j+\epsilon^2(a_j a_{j+2}/(a_j-a_{j+2})-a_j)+O(\epsilon^4)$. With $a_0,a_1,a_2,a_3=1,1/2,3/8,5/16$, the square roots sum to
+\[
+        1+1/\sqrt2+\left(1/(3\sqrt2)-1/5\right)\epsilon^2+O(\epsilon^4).
+\]
+The quadratic coefficient is strictly positive. Equal angular spacing is therefore suboptimal for two fermions at leading order, though it achieves the one-particle leading constant.
+
+\page{A \quad A scalar refinement}
+This appendix sharpens the one-particle result to
+\begin{equation}\label{scalar}
+       C_1(M)= A_M/4-1/2+o(1).
+\end{equation}
+Write $A=A_M$, and let $M$ tend to infinity. We call unit inputs with $\|Tf\|/A\to1$ near-maximal for the chosen sequence of schedules. We will need compactness of such inputs, a local consequence for the sign patterns, and a mixed inner-product estimate. Translations and positive dilations of time act by unitary changes of $f$ and corresponding changes of windows. On $g$ the action is $g(t)\mapsto b^{1/4}g(a+bt)$ for $b>0$, preserving both the Fourier norm and the $L^4$ norm.
+
+\subt{Compactness of analytic extremizing sequences}
+By Sections 5--6 near-maximal inputs satisfy $\|g\|_4^4\to1/2$. Here and in the following proof subsequences may be taken. To prevent a zero weak limit put
+\[
+       K=\sup_{L>0}L^{-1/4}\|g_{\le L}\|_\infty
+\]
+where the cutoff retains frequencies up to $L$. This is bounded by Cauchy--Schwarz. For a level $h>0$ set $L=(h/(2K))^4$. The set $|g|>h$ is contained, up to null sets, in $|g_{>L}|>h/2$. Layer integration and Chebyshev give
+\[
+    \|g\|_4^4\le16\int_0^\infty h
+       \int_{(h/(2K))^4}^\infty \xi^{-1/2}|f(\xi)|^2\dd\xi\dd h
+        =32K^2\|f\|_2^2 .
+\]
+Consequently we can translate, dilate and adjust a constant phase so that evaluation of the frequency cutoff at one, at time zero, stays bounded below by a positive number. This is a bounded linear functional of $f$, ensuring a nonzero weak limit $f_\infty$ along a subsequence.
+
+The associated $g$ converge locally in $L^2$: the low-frequency cutoffs converge pointwise and are uniformly bounded at fixed cutoff, while the high tails are uniformly small in $L^2$. Thus we have almost everywhere convergence along a subsequence. The fourth powers split into the integrals of the limit and of the remainder, up to $o(1)$. For instance approximate the limit in $L^4$ by a bounded compactly supported function and use local convergence of the remainder in every $L^p$ with $1\le p<4$ to dispose of mixed terms.
+
+\page{B \quad A rigidity statement for the windows}
+The input norm squares split by weak convergence. If $q=\|f_\infty\|_2^2$, the fourth-power splitting and \eqref{analytic} imply $1\le q^2+(1-q)^2$. Hence $q=1$, convergence is strong and the limit attains equality.
+
+Equality in the convolution argument says that $u(x)u(y)$ is a function of $x+y$ almost everywhere for $x,y>0$, with $u(x)=x^{1/4}f_\infty(x)$. Indeed the two factors in Cauchy--Schwarz have to be proportional at almost every total frequency. Apply $\partial_x-\partial_y$ in distributions. Testing the $y$ variable against a compactly supported smooth function pairing nontrivially with $u$ gives $u'=cu$ for a constant $c$. Thus $u$ is exponential with $\Re c<0$ by square integrability of $f_\infty$. A final fixed change of scale, translation and phase gives
+\[
+       g_\infty(t)=(2\pi)^{-1/4}(1-it)^{-1/2},\qquad
+       \rho(t)=2|g_\infty(t)|^4=\frac1{\pi(1+t^2)} .
+\]
+
+\subt{Equal masses in the limit}
+The estimate \eqref{weight} and Cauchy--Schwarz force
+$\int W_M\sqrt{\rho}\to1$ in the normalized coordinates, because $g\to g_\infty$ in $L^4$. Thus $W_M\to\sqrt\rho$ in $L^2$ and $W_M^2\to\rho$ in $L^1$. In particular
+\[
+   \sum_{I\ {\rm finite}}
+     \left|\int_I \rho-\frac1{2M}\right|
+        +\int_{\rm infinite\ runs}\rho=o(1).
+\]
+The largest run mass tends to zero. On any compact region the diameters of runs meeting it tend to zero, by strict positivity of the density on a slightly larger region.
+
+For fixed $g_\infty$ the remainder term in \eqref{runs} is now $o(1)$. The indicator of pairs in the same run tends to zero off the diagonal, and the integrand in \eqref{frac} is integrable. The same holds for $g$ by strong convergence. Also
+\[
+              J(\sigma g)=o(A).
+\]
+For a fixed smooth compact input, the difference integral in Section 6 is bounded independently of $\sigma$ by smoothness and compact support. Approximate $g_\infty$ by such inputs. The quadratic difference form there has norm $O(A)$ by \eqref{odd} and Section 5, so polarization gives the result.
+
+\page{C \quad A local sign flip}
+Consequently every near-maximal input satisfies $\|Tf\|\le A+o(1)$. Indeed $\|\sigma g\|_s\le\sqrt2 A+o(1)$ and the imbalance is $o(A)$. Taking inputs within $o(1)$ of the norm if the bound were violated proves the uniform upper estimate
+\begin{equation}\label{sharpnorm}
+                        \|T\|\le A+o(1).
+\end{equation}
+
+Use the cumulative coordinate $y(t)=\int_{-\infty}^t\rho$ in $(0,1)$ and put $d=1/(2M)$. On compact subintervals, translation by $d$ reverses the sign outside a set of measure $o(1)$. To verify this, the total deviations of the finite run lengths from $d$ add up to $o(1)$ in this coordinate. A translation from a run into its successor fails on a set bounded by the excess of the current length over $d$ plus the deficit of the next length below $d$. The two infinite runs and the last finite run contribute $o(1)$ as well.
+
+The assertion is unchanged on a compact set if the displacement in $y$ has uniform error $O(d^2)$, since only points translated within $O(d^2)$ of the $2M$ cuts need be added. Thus, given a compact time interval, choose a smooth compactly supported $b$ agreeing with $1/\rho$ there. For $\Phi(t)=t+d b(t)$ we have
+\begin{equation}\label{flip}
+          \sigma(\Phi(t))+\sigma(t)\longrightarrow0
+\end{equation}
+locally in every finite $L^p$ on that interval. We also get $\sigma\rightharpoonup0$ against every $L^1$ test, by translation in $y$ or a change of variables in \eqref{flip} and approximation by compactly supported continuous functions.
+
+\subt{Commuting with the projection}
+Let $U$ be composition with $\Phi$, an increasing diffeomorphism for large $M$. The commutator $[U,\Pp]$ is $O_b(d)$ on $L^2$. Indeed use the Hilbert transform formula and change variables. Up to constants the difference kernel acting on the composed input is
+\[
+ \frac{\Phi'(u)}{\Phi(t)-\Phi(u)}-\frac1{t-u}.
+\]
+This vanishes when both variables are outside the support of $b$, and is bounded by $C_b d\min(1,1/|t-u|)$ by Taylor's theorem and bounded derivatives. It has Hilbert--Schmidt norm $O_b(d)$. The principal value limits agree since the two local cutoff lengths have ratio tending to one. Composition has bounded $L^2$ norm by the derivative bound.
+
+\page{D \quad A vanishing mixed term}
+For the normalized schedules of Section B we claim
+\begin{equation}\label{mixed}
+            \langle T^2 f,T f\rangle=o(A^2)
+\end{equation}
+for any strongly converging input sequence. By \eqref{powers} it suffices to prove the assertion at a fixed input. In the time variable approximate its $g$ by a smooth compactly supported $h$ in the homogeneous norm. We may use nonanalytic approximations here: the maps $h\mapsto(\Pp\sigma)^j h$, $j=1,2$, have norms $O(A)$ from the full homogeneous space to itself by Section 5. For analytic inputs applying $D^s$ to their outputs gives $T^j f$.
+
+Write $u=\Pp(\sigma h)$ and $v=\Pp(\sigma u)$. Choose $b$ as in Section C on an interval containing the support of $h$ in its interior. Then
+\[
+                   Uu+u=o_{L^2}(1),\qquad Uv-v=o_{L^2}(1).
+\]
+The first follows from the flip, continuity of $h$ and the commutator estimate. For the second, $u$ is uniformly bounded in $L^4$, so the flip error multiplied by $u$ tends to zero in $L^2$ within the chosen interval. Outside it the $L^2$ norm of $u$ tends to zero: $\sigma h$ tends weakly to zero in $L^2$, and the projection from the support to that exterior is compact by the square integrable separated Hilbert kernel. Expanding $U(\sigma u)=(\sigma\circ\Phi)(u\circ\Phi)$ proves the assertion.
+
+Use $s'=3/8$. Both functions have homogeneous $s'$ norms $O(M^{s'})$ by Section 5, since their $L^8$ norms are bounded independently of $M$. Composition by $\Phi$ preserves this order by \eqref{frac}, using the two-sided derivative bounds. Interpolation of Fourier norms between zero and $s'$ upgrades the two errors to $o(M^s)$ in the $s$ norm.
+
+Finally composition changes the inner product of $u,v$ in the $s$ norm by $O_b(d)\|u\|_s\|v\|_s$, again by changing variables in the polarized \eqref{frac}. Both Jacobians and the ratio of distances are $1+O_b(d)$. But the two error estimates show that the composed inner product equals the negative of the original up to $o(A^2)$. This proves \eqref{mixed}.
+
+\page{E \quad Passing to the real part}
+For any fixed input $f$, $T^j f/A$ tends weakly to zero for $j=1,2,3$. This follows as in Section 9 by the $L^4$ bound before applying $D^s$, testing against smooth frequency data supported away from zero. It holds on every sequence of schedules, also for strongly convergent inputs by \eqref{powers}.
+
+Suppose $\|T+T^*\|> A+\delta$ for a fixed $\delta>0$ along a sequence. Choose unit approximate eigenvectors $h$ at signed spectral edges $\lambda$, with norm error $o(A^{-2})$. By \eqref{nil}, \eqref{powers} and \eqref{sharpnorm}, $|\lambda|/A\to1$. Put $a=T^*h$, $b=Th$. Then
+\[
+ a+b=\lambda h+o(A^{-2}),\quad
+ Ta=\lambda b+O(A),\quad T^*b=\lambda a+O(A).
+\]
+Also $\langle a,b\rangle=O(A)$ by \eqref{powers}. Thus $\|a\|^2+\|b\|^2\sim A^2$, and the last two relations with \eqref{sharpnorm} give $\|a\|,\|b\|\sim A/\sqrt2$.
+
+Write $u=a/\|a\|$ and $v=b/\|b\|$. The input $u$ is near-maximal, and $v=\operatorname{sgn}(\lambda)Tu/A+o(1)$. Apply the unitary normalizations and subsequence selection in Sections A--B to $u$ and the entire operator equation. We have
+\[
+     \langle T^2u,v\rangle=o(A),\qquad
+     \langle T^2u,u\rangle=o(A),\qquad
+     \|T^2v\|=o(A)
+\]
+by \eqref{mixed}, weak convergence and the bound on $T^3$, respectively. Since $h$ is a bounded linear combination of $u,v$ up to a vanishing error, $\langle T^2h,h\rangle=o(A)$.
+
+Set $S=T^*T+TT^*$ and $E=\langle h,Sh\rangle$. Expanding the square,
+\[
+  E^2\le\|Sh\|^2=\|T^*b+Ta\|^2
+   \le \|T\|^2 E+2|\langle b,T^2a\rangle|
+   \le \|T\|^2 E+o(A^3).
+\]
+Hence $E\le A^2+o(A)$ since $E\sim A^2$. Finally $\lambda^2=E+2\Re\langle h,T^2 h\rangle+o(1)\le A^2+o(A)$, a contradiction. This proves $\|T+T^*\|\le A+o(1)$ uniformly over schedules.
+
+\page{F \quad A schedule attaining the scalar expansion}
+Take $g=g_\infty$, with unit input $f$, and
+\[
+      \theta=2\arctan t,\qquad
+      \sigma(t)=(-1)^{M+1}\operatorname{sgn}\cos(M\theta).
+\]
+The two tails are negative and there are exactly $M$ positive runs. Every finite run has mass $1/(2M)$ under $\rho$, so the sign flip and \eqref{mixed} apply directly. We show
+\begin{equation}\label{cg}
+          \|\sigma g\|_s^2=c\sqrt M+O(1),\qquad J(\sigma g)=O(1).
+\end{equation}
+
+Subtract the unmodulated energy in \eqref{frac}. The numerator of the difference is $|\sigma(t)-\sigma(u)|^2\Re(\bar g(t)g(u))$. For $\phi=2\arctan u$, the kernel with the modulus factor transforms exactly:
+\[
+ \frac{|g(t)g(u)|\dd t\dd u}{|t-u|^{3/2}}=
+ \frac{1}{2\sqrt\pi}\frac{\dd\theta\dd\phi}
+           {|2\sin((\theta-\phi)/2)|^{3/2}} .
+\]
+The remaining factor is $\cos((\theta-\phi)/4)$. Replacing it by one and the angular kernel by the periodic sum of $|\theta-\phi+2\pi j|^{-3/2}$ costs $O(1)$, since the singularities cancel to integrable order at zero and are integrable in two variables at the opposite corners of the square. In the odd difference formula the sine factor in place of the cosine is already sufficient for absolute integrability. The use of these differences for $g_\infty$ follows by density, or by simultaneous truncation of the kernels: the odd difference is continuous by the Cauchy--Schwarz bound in Section 6.
+
+The resulting periodic sign energy is $2\pi\sqrt M\,8\sum_{k\ge1\ {\rm odd}} k^{-3/2}/\pi^2$ by its Fourier series. Multiplication by $1/(2\sqrt\pi)$ proves \eqref{cg}. Thus $a=\|Tf\|=A+O(1/A)$.
+
+For $v=Tf/a$ we have $\langle f,Tf\rangle=o(1)$ by weak cancellation of the signs. Indeed $D^{2s}g$ is proportional to $(1-it)^{-1}$, so the test function is integrable. Also $\langle f,Tv\rangle=o(1)$ by weak convergence of $T^2 f/A$, and $\langle v,Tv\rangle=o(1)$ by \eqref{mixed}. Therefore the normalized vector proportional to $f-v$ has expectation $-A+o(1)$ for $T+T^*$, since $\|f-v\|^2=2+o(1/A)$. With Section E this proves \eqref{scalar}.
+
+\page{G \quad Scope and sources}
+The one-particle construction of Section F also gives the opposite edge by changing the minus sign in the test vector to plus. These scalar estimates use optimization over the schedule. They do not assert that the same angle grid is exactly optimal for any fixed number of windows.
+
+The two-particle question is equivalent to
+\[
+ \sup_{\substack{w\ge0\\ \int w^2\,\dd\theta/(2\pi)=1}}
+       \big(\sqrt{\lambda_1(\BA_w)}+\sqrt{\lambda_2(\BA_w)}\big)
+                          \ \le\ 1.709 .
+\]
+Only the leading-order assertion of Sections 2--9 enters this equivalence. The lower bound fixes a weight before sending the number of windows to infinity. It then takes the supremum over weights. The upper bound is uniform even if a different state and schedule is chosen for each $M$. In particular the reduction does not constrain the common windows to be periodic in the physical time variable.
+
+A positive answer needs an upper estimate for all weights or an equivalent physical proof. A negative answer admits finite polynomial data as in Section 10. Neither the numerical search nor the test at a particular degree supplies an upper estimate over all inputs. The analytic reduction, the general upper bound and the separate scalar refinement are submitted for expert checking.
+
+\begin{thebibliography}{9}
+\bibitem{f} C. J. Fewster and H. J. Kirk-Karakaya, \href{https://arxiv.org/abs/2505.13184v2}{Repeated quantum backflow and overflow}, 2025, especially Eqs.~(2.22)--(2.24), (2.31), Theorems 3.1--3.2 and Corollary 3.3.
+\bibitem{k} H. J. Kirk-Karakaya, \href{https://etheses.whiterose.ac.uk/id/eprint/38105/}{The Quantum Backflow Phenomenon}, York thesis, 2025, Section 2.4.
+\bibitem{bg} M. Barbier and A. Goussev, \href{https://arxiv.org/abs/2412.07898v2}{Quantum backflow for two identical particles}, 2025, especially Eq.~(39) and Sections 4.2--4.3.
+\bibitem{b} M. Barbier, \href{https://arxiv.org/abs/2005.14685v1}{Quantum backflow for many-particle systems}, 2020, especially Eq.~(44).
+\bibitem{g} M. Gladden, \href{https://hexagonmath.org/pdf/2612.07503v1}{Finite capacity and resource-dependent particle-number advantage in fermionic quantum backflow}, Hexagon preprint 2612.07503v1, 2026, introduction and discussion on p.~7.
+\end{thebibliography}
+
+{\small Xinglang Zhang and Zhiqing Cui contributed equally, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with literature screening, derivations, experiments, code, checks and writing.}
+\end{document}
